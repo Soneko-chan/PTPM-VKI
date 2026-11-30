@@ -23,7 +23,7 @@ from src.parser import ForumParser
 from src.database import DatabaseRepository
 
 # МЕНЯЙ ЭТУ ССЫЛКУ: сюда можно подставить любую тему 4PDA
-LIVE_URL = "https://4pda.to/forum/index.php?showtopic=93526"
+LIVE_URL = "https://4pda.to/forum/index.php?showtopic=995117"
 
 # Поставь 10_000, если хочешь видеть сообщения целиком в консоли
 PREVIEW_LEN = 120
@@ -113,14 +113,31 @@ def main() -> None:
 
         say(f"\n=== СОХРАНЕНО В БД: {saved} из {len(posts)} ===")
 
-        for post in posts[:3]:
+        saved_posts = []
+        skipped_posts = []
+        for post in posts:
+            (saved_posts if repo.get_by_id(post["id"]) else skipped_posts).append(post)
+
+        if skipped_posts:
+            say(f"\n=== НЕ СОХРАНЕНО: {len(skipped_posts)} ===")
+            for post in skipped_posts:
+                say(
+                    f"    id={post['id']} user={post['name']!r} "
+                    f"len={len(post['message'])} — дубль или длиннее 8096"
+                )
+                log.warning(
+                    "Пост не сохранён: id=%s name=%r len=%d",
+                    post["id"], post["name"], len(post["message"]),
+                )
+
+        for post in saved_posts[:3]:
             row = repo.get_by_id(post["id"])
             shown = dict(row)
             shown["message"] = crop(shown["message"])
             say(f"\nget_by_id({post['id']}) -> {shown}")
 
-        if posts:
-            name = posts[0]["name"]
+        if saved_posts:
+            name = saved_posts[0]["name"]
             rows = repo.get_by_name(name)
             say(f"\nget_by_name({name!r}) -> {len(rows)} запись(и)")
             shown = dict(rows[0])

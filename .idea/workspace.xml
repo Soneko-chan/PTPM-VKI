@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="Test refactoring" />
+    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="logs added">
+      <change beforePath="$PROJECT_DIR$/parser_unittest/demo.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/demo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parser_unittest/logs/parser.log" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/logs/parser.log" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -223,7 +226,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796019789527</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="logs added">
+      <option name="closed" value="true" />
+      <created>1796019925348</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796019925348</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -238,6 +249,7 @@
     <MESSAGE value="Test review" />
     <MESSAGE value="4pda parser" />
     <MESSAGE value="Test refactoring" />
-    <option name="LAST_COMMIT_MESSAGE" value="Test refactoring" />
+    <MESSAGE value="logs added" />
+    <option name="LAST_COMMIT_MESSAGE" value="logs added" />
   </component>
 </project>
