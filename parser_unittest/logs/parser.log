@@ -1,0 +1,5 @@
+2026-11-30 13:24:20,232 [INFO] Старт демо. Папка логов: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs
+2026-11-30 13:24:20,232 [INFO] Загрузка страницы: https://4pda.to/forum/index.php?showtopic=93526
+2026-11-30 13:24:21,339 [INFO] Распарсено постов: 21
+2026-11-30 13:24:21,345 [INFO] Сохранено в БД: 21 из 21
+2026-11-30 13:24:21,374 [INFO] Файлы записаны: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs

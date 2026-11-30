@@ -1,0 +1,119 @@
+Загружаем живой форум: https://4pda.to/forum/index.php?showtopic=93526
+
+=== ПОСТЫ С ФОРУМА: 21 ===
+
+[1]
+    id   = 1999399
+    user = paladin7
+    text = '<span style="color:blue"><b><span style="font-size:14pt;line-height:100%"><div align="center">В этой теме можно потренир... [обрезано]'  (длина 1233)
+
+[2]
+    id   = 12473146
+    user = DAHAKA666
+    text = 'проверка <div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткр... [обрезано]'  (длина 1013)
+
+[3]
+    id   = 12473625
+    user = DAHAKA666
+    text = '<span style="color:red">при</span><i>нт</i>ск<b>рины!</b><br/><div class="post-block spoil close"><div class="block-titl... [обрезано]'  (длина 577)
+
+[4]
+    id   = 12490632
+    user = DAHAKA666
+    text = 'Аврил Лавин<br/><br/><div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click ил... [обрезано]'  (длина 6147)
+
+[5]
+    id   = 12491537
+    user = alivl
+    text = 'пробуем и учимся.<br/><br/><div class="post-block spoil close"><div class="block-title">Прикрепленные изображения</div><... [обрезано]'  (длина 920)
+
+[6]
+    id   = 12516127
+    user = aliass
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 391)
+
+[7]
+    id   = 12516559
+    user = semga3
+    text = '<img alt="Прикрепленное изображение" class="linked-image" loading="lazy" src="https://4pda.to/s/as6yvd45asjoqaDRKlYKjqMt... [обрезано]'  (длина 135)
+
+[8]
+    id   = 12568433
+    user = LisinDima96
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 638)
+
+[9]
+    id   = 12582667
+    user = vla53
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 347)
+
+[10]
+    id   = 12610988
+    user = rus_kurama
+    text = 'Проба.<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть... [обрезано]'  (длина 1003)
+
+[11]
+    id   = 12668295
+    user = n3tmam
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 1747)
+
+[12]
+    id   = 12697507
+    user = ilya126
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 1144)
+
+[13]
+    id   = 12789902
+    user = arturn73
+    text = '<b>nel-23,</b> <br/>А как ты сделал спойлер с надписью?'  (длина 55)
+
+[14]
+    id   = 12804187
+    user = kosmonsft
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 2098)
+
+[15]
+    id   = 12865779
+    user = RestrictedArea
+    text = '<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткрыть все с... [обрезано]'  (длина 1831)
+
+[16]
+    id   = 12875776
+    user = ©ергей
+    text = '<font style="font-size:9px;color:gray;">ЯМЗ 530  :moil: </font> <div class="post-block spoil close"><div class="block-ti... [обрезано]'  (длина 1216)
+
+[17]
+    id   = 12880031
+    user = mr Man
+    text = 'Надеюсь получилось!?<br/><br/><span style="font-size:8pt;line-height:100%"><b>Добавлено 28.04.2012, 09:55:</b></span><br... [обрезано]'  (длина 1148)
+
+[18]
+    id   = 12880581
+    user = Apaxa
+    text = 'Тест<br/><br/><div class="post-block spoil close"><div class="block-title">Прикрепленные изображения</div><div class="bl... [обрезано]'  (длина 963)
+
+[19]
+    id   = 12882774
+    user = mr Man
+    text = 'Пробую еще раз!<div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touc... [обрезано]'  (длина 499)
+
+[20]
+    id   = 12883106
+    user = mr Man
+    text = 'Да что за чушь... Ниче не пойму! Чувствую себя полным идиотом!<br/><div class="post-block spoil close"><div class="block... [обрезано]'  (длина 1058)
+
+[21]
+    id   = 12927014
+    user = Operkurt
+    text = 'Как загрузить полноразмерную картинку, в шапку допустим?'  (длина 56)
+
+=== СОХРАНЕНО В БД: 21 из 21 ===
+
+get_by_id(1999399) -> {'id': 1999399, 'name': 'paladin7', 'message': '<span style="color:blue"><b><span style="font-size:14pt;line-height:100%"><div align="center">В этой теме можно потренир... [обрезано]'}
+
+get_by_id(12473146) -> {'id': 12473146, 'name': 'DAHAKA666', 'message': 'проверка <div class="post-block spoil close"><div class="block-title" title="Открыть этот спойлер - Click или Touch\nОткр... [обрезано]'}
+
+get_by_id(12473625) -> {'id': 12473625, 'name': 'DAHAKA666', 'message': '<span style="color:red">при</span><i>нт</i>ск<b>рины!</b><br/><div class="post-block spoil close"><div class="block-titl... [обрезано]'}
+
+get_by_name('paladin7') -> 1 запись(и)
+    {'id': 1999399, 'name': 'paladin7', 'message': '<span style="color:blue"><b><span style="font-size:14pt;line-height:100%"><div align="center">В этой теме можно потренир... [обрезано]'}
