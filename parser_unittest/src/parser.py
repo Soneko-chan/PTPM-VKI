@@ -1,4 +1,3 @@
-
 import re
 import requests
 from bs4 import BeautifulSoup
@@ -16,39 +15,97 @@ class ForumParser:
         "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
     }
 
+    # Описания поддерживаемых разметок форумов.
+    # Парсер пробует их по очереди и берёт первую, где нашёлся хотя бы один
+    # корректный пост. Так старые тесты на phpBB-подобную страницу не ломаются.
+    LAYOUTS = (
+        {
+            "name": "phpbb",
+            "post": "div.post",
+            "id_attr": "data-post-id",
+            # phpBB кладёт номер в id="p437431"
+            "id_from_element_id": True,
+            "author": ("div.author", "a.username"),
+            "content": "div.content",
+        },
+        {
+            "name": "4pda",
+            "post": "div[data-post]",
+            "id_attr": "data-post",
+            # номер уже лежит в data-post, из id доставать не нужно
+            "id_from_element_id": False,
+            "author": ("span.post_nick div.dropdown > a", "span.post_nick a"),
+            "content": "div.post_body",
+        },
+    )
+
     def __init__(self, headers: Optional[Dict[str, str]] = None, timeout: int = 10):
         self.headers = headers or self.DEFAULT_HEADERS
         self.timeout = timeout
+
+    # ---------- helpers ----------
+    @staticmethod
+    def _extract_id(post, layout: Dict[str, Any]) -> Optional[int]:
+        raw = post.get(layout["id_attr"])
+
+        if raw is None and layout["id_from_element_id"]:
+            match = re.search(r"\d+", post.get("id", ""))
+            raw = match.group(0) if match else None
+
+        if raw is None:
+            return None
+
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return None
+
+    @staticmethod
+    def _extract_author(post, layout: Dict[str, Any]):
+        for selector in layout["author"]:
+            element = post.select_one(selector)
+            if element:
+                return element
+        return None
+
+    @staticmethod
+    def _clean_name(author_element) -> str:
+        name = author_element.get_text(" ", strip=True)
+        # 4PDA дописывает к нику служебный значок ᵥ (\u1d65)
+        # и иногда ставит перед ним маркер ● (\u25cf)
+        return re.sub(r"[\s\u25cf\u1d65]+$", "", name).strip()
 
     # ---------- core ----------
     def parse_html(self, html: str) -> List[Dict[str, Any]]:
         """Парсит HTML-строку. Вынесен отдельно, чтобы тесты не зависели от сети."""
         soup = BeautifulSoup(html, "html.parser")
-        posts = soup.select("div.post")
 
-        result: List[Dict[str, Any]] = []
-        for post in posts:
-            post_id = post.get("data-post-id")
-            if post_id is None:
-                # живые форумы (phpBB и т.п.) кладут номер в id="p437431"
-                match = re.search(r"\d+", post.get("id", ""))
-                if match:
-                    post_id = match.group(0)
-            if post_id is None:
+        for layout in self.LAYOUTS:
+            posts = soup.select(layout["post"])
+            if not posts:
                 continue
 
-            author_el = post.select_one("div.author") or post.select_one("a.username")
-            content_el = post.select_one("div.content")
-            if not author_el or not content_el:
-                continue
+            result: List[Dict[str, Any]] = []
+            for post in posts:
+                post_id = self._extract_id(post, layout)
+                author_el = self._extract_author(post, layout)
+                content_el = post.select_one(layout["content"])
 
-            result.append({
-                "id": int(post_id),
-                "name": author_el.get_text(strip=True),
-                # decode_contents() — внутренности тега, без самого <div class="content">
-                "message": content_el.decode_contents(),
-            })
-        return result
+                if post_id is None or author_el is None or content_el is None:
+                    continue
+
+                result.append({
+                    "id": post_id,
+                    "name": self._clean_name(author_el),
+                    # decode_contents() сохраняет внутреннюю HTML-разметку
+                    "message": content_el.decode_contents(),
+                })
+
+            # Нашли подходящую разметку и хотя бы один пост — остальные разметки не пробуем
+            if result:
+                return result
+
+        return []
 
     def parse_page(self, url: str) -> List[Dict[str, Any]]:
         """Скачивает страницу и парсит её."""
@@ -58,7 +115,6 @@ class ForumParser:
 
     # ---------- persistence ----------
     def save_to_db(self, parsed_data: List[Dict[str, Any]], repository) -> int:
-
         saved = 0
         for item in parsed_data:
             try:

@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="reddit parser">
+    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="Test review">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/parser_unittest/src/parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/src/parser.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/tests/fixtures/reddit_post.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/tests/test_database.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/test_database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parser_unittest/tests/test_live_forum.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/test_live_forum.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/parser_unittest/tests/test_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/test_parser.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/tests/tests_reddit_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/tests_reddit_parser.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,11 +59,8 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python tests.Python tests in test_converter.py.executor": "Run",
-    "Python tests.Python tests in test_database.py.executor": "Run",
-    "Python tests.Python tests in test_parser.py.executor": "Run",
     "Python tests.Python tests in test_registration.py.executor": "Run",
     "Python tests.Python tests in tests_delivery.py.executor": "Run",
-    "Python tests.Python tests in tests_reddit_parser.py.executor": "Run",
     "Python tests.Python tests in tests_registration.py.executor": "Run",
     "Python.Registration.executor": "Run",
     "Python.__init__.executor": "Run",
@@ -81,12 +75,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest" />
       <recent name="D:\ProgrammingLabs\TestsLabs\PTPM-VKI" />
       <recent name="D:\PTPM-VKI\src" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.__init__">
     <configuration name="__init__" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="PTPM-VKI" />
       <option name="ENV_FILES" value="" />
@@ -219,75 +212,8 @@
       <option name="project" value="LOCAL" />
       <updated>1794205227047</updated>
     </task>
-    <task id="LOCAL-00010" summary="Add gitignore">
-      <option name="closed" value="true" />
-      <created>1794205802968</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1794205802968</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Project structure and filling files">
-      <option name="closed" value="true" />
-      <created>1794207178252</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1794207178252</updated>
-    </task>
-    <task id="LOCAL-00012" summary="small changes">
-      <option name="closed" value="true" />
-      <created>1794210006291</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1794210006291</updated>
-    </task>
-    <task id="LOCAL-00013" summary="small changes">
-      <option name="closed" value="true" />
-      <created>1795414140897</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1795414140897</updated>
-    </task>
-    <task id="LOCAL-00014" summary="small changes 2">
-      <option name="closed" value="true" />
-      <created>1795415240455</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1795415240455</updated>
-    </task>
-    <task id="LOCAL-00015" summary="reddit parser">
-      <option name="closed" value="true" />
-      <created>1795416826992</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1795416826992</updated>
-    </task>
-    <task id="LOCAL-00016" summary="reddit parser">
-      <option name="closed" value="true" />
-      <created>1795417190147</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1795417190147</updated>
-    </task>
-    <option name="localTasksCounter" value="17" />
+    <option name="localTasksCounter" value="10" />
     <servers />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Realizing Delivery.py and tests" />
@@ -299,11 +225,6 @@
     <MESSAGE value="Code review" />
     <MESSAGE value="Lab 4 files created" />
     <MESSAGE value="Test review" />
-    <MESSAGE value="Add gitignore" />
-    <MESSAGE value="Project structure and filling files" />
-    <MESSAGE value="small changes" />
-    <MESSAGE value="small changes 2" />
-    <MESSAGE value="reddit parser" />
-    <option name="LAST_COMMIT_MESSAGE" value="reddit parser" />
+    <option name="LAST_COMMIT_MESSAGE" value="Test review" />
   </component>
 </project>
