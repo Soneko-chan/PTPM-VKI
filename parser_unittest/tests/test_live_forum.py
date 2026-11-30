@@ -7,13 +7,12 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from src.parser import ForumParser
 from src.database import DatabaseRepository
 
-# МЕНЯЙ ТОЛЬКО ЭТИ СТРОКИ: вставь ссылки на темы форумов, которые хочешь распарсить
-FORUM_URL = "https://4pda.to/forum/index.php?showtopic=995117"
+# Это живые тесты: они всегда ходят в интернет при запуске unittest.
+# МЕНЯЙ ЭТИ СТРОКИ, чтобы проверить другую тему.
+FORUM_URL = "https://www.python-forum.de/viewtopic.php?p=437437"
 P4DA_URL = "https://4pda.to/forum/index.php?showtopic=93526"
 
 
-@unittest.skipUnless(os.getenv("RUN_LIVE_TESTS") == "1",
-                     "живой тест: RUN_LIVE_TESTS=1")
 class TestLiveForum(unittest.TestCase):
     def _assert_parser_works(self, url: str) -> None:
         parser = ForumParser()

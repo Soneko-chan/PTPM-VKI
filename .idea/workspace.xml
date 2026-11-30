@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="Test review">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/src/parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/src/parser.py" afterDir="false" />
+    <list default="true" id="147ea773-c6ef-4f53-9a5f-ca8d0ab8c21c" name="Changes" comment="4pda parser">
       <change beforePath="$PROJECT_DIR$/parser_unittest/tests/test_live_forum.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/test_live_forum.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parser_unittest/tests/test_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/parser_unittest/tests/test_parser.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -212,7 +209,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794205227047</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="4pda parser">
+      <option name="closed" value="true" />
+      <created>1796019307119</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796019307119</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -225,6 +230,7 @@
     <MESSAGE value="Code review" />
     <MESSAGE value="Lab 4 files created" />
     <MESSAGE value="Test review" />
-    <option name="LAST_COMMIT_MESSAGE" value="Test review" />
+    <MESSAGE value="4pda parser" />
+    <option name="LAST_COMMIT_MESSAGE" value="4pda parser" />
   </component>
 </project>
