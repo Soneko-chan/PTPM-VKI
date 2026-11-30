@@ -14,7 +14,6 @@ class TestDatabaseRepository(unittest.TestCase):
     def tearDown(self):
         self.repo.close()
 
-    # =================== add ===================
     def test_add_success(self):
         self.assertTrue(self.repo.add(1, "alice", "hello"))
         self.assertIsNotNone(self.repo.get_by_id(1))
@@ -38,11 +37,10 @@ class TestDatabaseRepository(unittest.TestCase):
 
     def test_add_invalid_types(self):
         with self.assertRaises(TypeError):
-            self.repo.add("1", "alice", "hello")   # id — не int
+            self.repo.add("1", "alice", "hello")
         with self.assertRaises(TypeError):
-            self.repo.add(1, 123, "hello")         # name — не str
+            self.repo.add(1, 123, "hello")
 
-    # =================== get_by_id ===================
     def test_get_by_id_exists(self):
         self.repo.add(1, "alice", "hello")
         row = self.repo.get_by_id(1)
@@ -53,7 +51,6 @@ class TestDatabaseRepository(unittest.TestCase):
     def test_get_by_id_not_exists(self):
         self.assertIsNone(self.repo.get_by_id(999))
 
-    # =================== get_by_name ===================
     def test_get_by_name_multiple(self):
         self.repo.add(1, "alice", "hi")
         self.repo.add(2, "alice", "hello")
@@ -65,7 +62,6 @@ class TestDatabaseRepository(unittest.TestCase):
     def test_get_by_name_empty(self):
         self.assertEqual(self.repo.get_by_name("nobody"), [])
 
-    # =================== update ===================
     def test_update_success(self):
         self.repo.add(1, "alice", "old")
         self.assertTrue(self.repo.update(1, "new"))
@@ -79,7 +75,6 @@ class TestDatabaseRepository(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.repo.update(1, "")
 
-    # =================== delete ===================
     def test_delete_success(self):
         self.repo.add(1, "alice", "hi")
         self.assertTrue(self.repo.delete(1))

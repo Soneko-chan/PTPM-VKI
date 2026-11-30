@@ -28,4 +28,7 @@ htmlcov/
 *.db
 *.sqlite
 
+# Демо-вывод
+logs/
+
 /logs

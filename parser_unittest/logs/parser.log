@@ -1,6 +1,6 @@
-2026-11-30 13:30:19,143 [INFO] Старт демо. Папка логов: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs
-2026-11-30 13:30:19,143 [INFO] Загрузка страницы: https://4pda.to/forum/index.php?showtopic=995117
-2026-11-30 13:30:19,977 [INFO] Распарсено постов: 21
-2026-11-30 13:30:19,986 [INFO] Сохранено в БД: 20 из 21
-2026-11-30 13:30:19,986 [WARNING] Пост не сохранён: id=97070753 name='Мироха' len=21156
-2026-11-30 13:30:19,988 [INFO] Файлы записаны: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs
+2026-11-30 13:35:06,604 [INFO] Старт демо. Папка логов: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs
+2026-11-30 13:35:06,604 [INFO] Загрузка страницы: https://4pda.to/forum/index.php?showtopic=995117
+2026-11-30 13:35:07,644 [INFO] Распарсено постов: 21
+2026-11-30 13:35:07,645 [INFO] Сохранено в БД: 20 из 21
+2026-11-30 13:35:07,645 [WARNING] Пост не сохранён: id=97070753 name='Мироха' len=21156
+2026-11-30 13:35:07,646 [INFO] Файлы записаны: D:\ProgrammingLabs\TestsLabs\PTPM-VKI\parser_unittest\logs

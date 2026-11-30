@@ -1,12 +1,4 @@
-"""Живой парсинг темы 4PDA.
-
-Всё, что видим в консоли, и сами события сохраняются в папку logs/.
-
-Запуск:
-    python demo.py
-
-Чтобы распарсить другую тему, замени LIVE_URL ниже.
-"""
+"""Живой парсинг темы 4PDA с выводом в консоль и папку logs/."""
 
 import json
 import logging
@@ -24,8 +16,6 @@ from src.database import DatabaseRepository
 
 # МЕНЯЙ ЭТУ ССЫЛКУ: сюда можно подставить любую тему 4PDA
 LIVE_URL = "https://4pda.to/forum/index.php?showtopic=995117"
-
-# Поставь 10_000, если хочешь видеть сообщения целиком в консоли
 PREVIEW_LEN = 120
 
 LOG_DIR = os.path.join(ROOT, "logs")
@@ -46,7 +36,6 @@ OUTPUT_LINES = []
 
 
 def say(line: str = "") -> None:
-    """Печатает в консоль и запоминает строку для logs/demo_output.txt."""
     print(line)
     OUTPUT_LINES.append(str(line))
 
@@ -58,13 +47,10 @@ def crop(text: str) -> str:
 
 
 def dump_files(posts, saved: int) -> None:
-    """Пишет полные данные и накопленный вывод в папку logs/."""
-    json_path = os.path.join(LOG_DIR, "parsed_posts.json")
-    with open(json_path, "w", encoding="utf-8") as f:
+    with open(os.path.join(LOG_DIR, "parsed_posts.json"), "w", encoding="utf-8") as f:
         json.dump(posts, f, ensure_ascii=False, indent=2)
 
-    txt_path = os.path.join(LOG_DIR, "parsed_posts.txt")
-    with open(txt_path, "w", encoding="utf-8") as f:
+    with open(os.path.join(LOG_DIR, "parsed_posts.txt"), "w", encoding="utf-8") as f:
         f.write(f"Источник: {LIVE_URL}\n")
         f.write(f"Постов распарсено: {len(posts)}\n")
         f.write(f"Сохранено в БД: {saved}\n\n")
@@ -74,8 +60,7 @@ def dump_files(posts, saved: int) -> None:
             f.write(f"  name    = {post['name']}\n")
             f.write(f"  message = {post['message']}\n\n")
 
-    output_path = os.path.join(LOG_DIR, "demo_output.txt")
-    with open(output_path, "w", encoding="utf-8") as f:
+    with open(os.path.join(LOG_DIR, "demo_output.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(OUTPUT_LINES) + "\n")
 
     log.info("Файлы записаны: %s", LOG_DIR)
