@@ -1,10 +1,15 @@
 import unittest
+import sys
 import time
+import os
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 
+# ИСПРАВЛЕННЫЕ ИМПОРТЫ:
 from src.main_page import MainPage
 from src.catalog_page import CatalogPage
 from src.manga_page import MangaPage
@@ -72,11 +77,11 @@ class TestMangaBuff(unittest.TestCase):
         self.assertGreater(cards_count, 0,
             f"Ожидалось найти результаты по запросу '{search_query}', но карточек: {cards_count}")
 
-        print(f"\n✓ Поиск '{search_query}': найдено {cards_count} результатов")
+        print(f"\n[OK] Поиск '{search_query}': найдено {cards_count} результатов")
 
     def test_search_nonexistent_manga(self):
 
-        search_query = "абвгд12345xyz_nonexistent_manga_99999"
+        search_query = "qwrtpzxc918273"
 
         self.main_page.open_main()
         time.sleep(2)
@@ -91,7 +96,7 @@ class TestMangaBuff(unittest.TestCase):
             f"Ожидалось отсутствие результатов для '{search_query}', "
             f"но найдено карточек: {cards_count}")
 
-        print(f"\n✓ Поиск несуществующей манги: результатов = {cards_count}")
+        print(f"\n[OK] Поиск несуществующей манги: результатов = {cards_count}")
 
     def test_filter_by_type(self):
 
@@ -114,7 +119,7 @@ class TestMangaBuff(unittest.TestCase):
         self.assertGreater(manhwa_count, 0,
             f"Ожидалось, что результаты содержат 'Манхва'. Первые 3: {manga_info_list[:3]}")
 
-        print(f"\n✓ Фильтр по типу '{filter_type}': карточек = {filtered_count}, манхв = {manhwa_count}")
+        print(f"\n[OK] Фильтр по типу '{filter_type}': карточек = {filtered_count}, манхв = {manhwa_count}")
 
     def test_filter_by_genre(self):
 
@@ -132,7 +137,7 @@ class TestMangaBuff(unittest.TestCase):
         self.assertGreater(filtered_count, 0,
             f"После фильтрации по жанру '{genre_name}' ожидалось наличие результатов")
 
-        print(f"\n✓ Фильтр по жанру '{genre_name}': найдено {filtered_count} результатов")
+        print(f"\n[OK] Фильтр по жанру '{genre_name}': найдено {filtered_count} результатов")
 
     def test_reset_filters(self):
 
@@ -160,7 +165,7 @@ class TestMangaBuff(unittest.TestCase):
             current_url.rstrip("/").endswith("/manga") or "type_id" not in current_url,
             f"URL не должен содержать параметры фильтров. URL: {current_url}")
 
-        print(f"\n✓ Сброс фильтров: {initial_count} → {filtered_count} → {reset_count}")
+        print(f"\n[OK] Сброс фильтров: {initial_count} -> {filtered_count} -> {reset_count}")
 
     def test_empty_filter_combination(self):
 
@@ -189,7 +194,7 @@ class TestMangaBuff(unittest.TestCase):
         self.assertTrue(cards_count == 0 or no_results,
             f"Ожидалось 0 результатов, но найдено: {cards_count}")
 
-        print(f"\n✓ Противоречивые фильтры: карточек = {cards_count}")
+        print(f"\n[OK] Противоречивые фильтры: карточек = {cards_count}")
 
     def test_open_manga_page(self):
 
@@ -217,7 +222,7 @@ class TestMangaBuff(unittest.TestCase):
         self.assertGreaterEqual(chapters_count, 0,
             "Количество глав должно быть >= 0")
 
-        print(f"\n✓ Страница манги: '{page_title}', глав: {chapters_count}")
+        print(f"\n[OK] Страница манги: '{page_title}', глав: {chapters_count}")
 
 
 if __name__ == "__main__":

@@ -1,18 +1,11 @@
-"""
-catalog_page.py — Page Object для страницы каталога https://mangabuff.ru/manga
-
-ВАЖНО: MangaBuff использует библиотеку SlimSelect для кастомных dropdowns.
-Нативные <select> скрыты (display:none), взаимодействие через кастомные DOM-элементы.
-"""
-
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 
-from base_page import BasePage
-from manga_page import MangaPage
+from .base_page import BasePage
+from .manga_page import MangaPage
 
 
 class CatalogPage(BasePage):
@@ -21,7 +14,7 @@ class CatalogPage(BasePage):
     _MANGA_CARDS = (By.CSS_SELECTOR, "a.cards__item")
     _MANGA_CARD_NAME = (By.CSS_SELECTOR, ".cards__name")
     _MANGA_CARD_INFO = (By.CSS_SELECTOR, ".cards__info")
-    _FIRST_MANGA_CARD = (By.CSS_SELECTOR, "a.cards__item:first-child")
+    _FIRST_MANGA_CARD = (By.CSS_SELECTOR, "a.cards__item")
 
     _TYPE_FILTER_SELECT = (By.CSS_SELECTOR, "#filter-type_id")
     _GENRE_FILTER_SELECT = (By.CSS_SELECTOR, "#filter-genres")
@@ -82,12 +75,12 @@ class CatalogPage(BasePage):
             option_locator = (
                 By.XPATH,
                 f"//div[@data-id='{data_id}' and contains(@class,'ss-content')]"
-                f"//div[@class='ss-option' and normalize-space(text())='{option_text}']"
+                f"//div[contains(@class,'ss-option') and normalize-space(.)='{option_text}']"
             )
         else:
             option_locator = (
                 By.XPATH,
-                f"//div[@class='ss-option' and normalize-space(text())='{option_text}']"
+                f"//div[contains(@class,'ss-option') and normalize-space(.)='{option_text}']"
             )
 
         option = self.wait.until(EC.element_to_be_clickable(option_locator))

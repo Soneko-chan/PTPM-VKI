@@ -8,16 +8,16 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-from base_page import BasePage
-from catalog_page import CatalogPage
+from .base_page import BasePage
+from .catalog_page import CatalogPage
 
 
 class MainPage(BasePage):
 
     _CATALOG_LINK = (By.CSS_SELECTOR, "a[href*='/manga']")
-    _SEARCH_INPUT = (By.CSS_SELECTOR, "input[name='q'], .header-search__input, input.search-input, input[placeholder*='Поиск'], input[placeholder*='иск']")
-    _SEARCH_BUTTON = (By.CSS_SELECTOR, "button[type='submit'].search-btn, .header-search button, button.search-button")
-    _SEARCH_FORM = (By.CSS_SELECTOR, "form.search-form, .header-search form")
+    _HEADER_SEARCH_TRIGGER = (By.CSS_SELECTOR, "a.header-search, [data-modal-trigger='modal-search']")
+    _SEARCH_INPUT = (By.CSS_SELECTOR, "input[name='q'], .search-bar__input")
+    _SEARCH_FORM = (By.CSS_SELECTOR, "form.search-bar__container, form.search-form, .header-search form")
     _MAIN_CONTENT = (By.CSS_SELECTOR, ".main, .wrapper, main")
     _SITE_LOGO = (By.CSS_SELECTOR, ".logo, .header__logo, a[href='https://mangabuff.ru/']")
     _SEARCH_RESULTS = (By.CSS_SELECTOR, ".search-results, .search-dropdown, .autocomplete-results")
@@ -49,15 +49,19 @@ class MainPage(BasePage):
         self._close_guest_promo_if_present()
         return CatalogPage(self.driver)
 
+    def open_search(self):
+        """Открывает модальное окно поиска (по умолчанию оно скрыто)."""
+        self._close_guest_promo_if_present()
+        self.click(self._HEADER_SEARCH_TRIGGER)
+        return self
+
     def get_search_input(self):
         return self.find_element(self._SEARCH_INPUT)
 
-    def click_search_button(self):
-        self.click(self._SEARCH_BUTTON)
-
     def search_manga(self, query):
 
-        self._close_guest_promo_if_present()
+        # Поле поиска находится в модальном окне, поэтому сначала открываем его.
+        self.open_search()
         search_input = self.wait_for_element_visible(self._SEARCH_INPUT)
         search_input.clear()
         search_input.send_keys(query)
@@ -65,6 +69,7 @@ class MainPage(BasePage):
         search_input.send_keys(Keys.ENTER)
         time.sleep(1)
         self.wait_for_page_loaded()
+        self.wait_for_url_contains("/search")
         self._close_guest_promo_if_present()
         return CatalogPage(self.driver)
 
