@@ -39,12 +39,14 @@ class CatalogPage(BasePage):
                 EC.element_to_be_clickable(self._GUEST_PROMO_CLOSE)
             )
             close_btn.click()
+            self.log.info("Закрыл гостевой промо-баннер")
             time.sleep(0.3)
         except Exception:
-            pass
+            self.log.debug("Гостевой промо-баннер не найден — пропускаю")
 
     def open_catalog(self):
 
+        self.log.info("Открываю каталог манги")
         self.open(self.CATALOG_URL)
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
@@ -55,6 +57,7 @@ class CatalogPage(BasePage):
         native_select = self.driver.find_element(*select_locator)
         data_id = native_select.get_attribute("data-id")
         if data_id:
+            self.log.debug("Открываю SlimSelect %s (data-id=%s)", select_locator, data_id)
             trigger = self.wait.until(
                 EC.element_to_be_clickable(
                     (By.CSS_SELECTOR, f"div.ss-main[data-id='{data_id}']")
@@ -62,9 +65,12 @@ class CatalogPage(BasePage):
             )
             trigger.click()
             time.sleep(0.5)
+        else:
+            self.log.warning("У селекта %s нет data-id — SlimSelect не инициализирован", select_locator)
 
     def _select_slimselect_option(self, select_locator, option_text):
 
+        self.log.info("Выбираю опцию %r в фильтре %s", option_text, select_locator)
         self._open_slimselect_dropdown(select_locator)
         time.sleep(0.3)
 
@@ -83,8 +89,13 @@ class CatalogPage(BasePage):
                 f"//div[contains(@class,'ss-option') and normalize-space(.)='{option_text}']"
             )
 
-        option = self.wait.until(EC.element_to_be_clickable(option_locator))
-        option.click()
+        try:
+            option = self.wait.until(EC.element_to_be_clickable(option_locator))
+            option.click()
+        except TimeoutException:
+            self.log.error("Опция %r не найдена в фильтре %s", option_text, select_locator)
+            raise
+
         time.sleep(0.3)
 
         # Закрываем dropdown
@@ -114,6 +125,7 @@ class CatalogPage(BasePage):
 
     def apply_filters(self):
 
+        self.log.info("Применяю фильтры каталога")
         self._close_guest_promo_if_present()
         self.scroll_to_element(self._APPLY_FILTERS_BUTTON)
         time.sleep(0.3)
@@ -121,9 +133,11 @@ class CatalogPage(BasePage):
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
         time.sleep(1)
+        self.log.info("Фильтры применены, URL: %s", self.get_current_url())
 
     def reset_filters(self):
 
+        self.log.info("Сбрасываю фильтры каталога")
         self._close_guest_promo_if_present()
         self.scroll_to_element(self._RESET_FILTERS_LINK)
         time.sleep(0.3)
@@ -131,6 +145,7 @@ class CatalogPage(BasePage):
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
         time.sleep(1)
+        self.log.info("Фильтры сброшены, URL: %s", self.get_current_url())
 
     def get_manga_cards_count(self):
 
@@ -138,45 +153,57 @@ class CatalogPage(BasePage):
             cards = WebDriverWait(self.driver, 10, poll_frequency=0.5).until(
                 lambda d: d.find_elements(*self._MANGA_CARDS)
             )
+            self.log.info("Найдено карточек манги: %d", len(cards))
             return len(cards)
         except TimeoutException:
+            self.log.info("Карточки манги не найдены — результатов 0")
             return 0
 
     def get_first_manga_title(self):
 
         card_name = self.wait_for_element_visible(self._MANGA_CARD_NAME)
-        return card_name.text.strip()
+        title = card_name.text.strip()
+        self.log.info("Название первой манги в каталоге: %r", title)
+        return title
 
     def get_all_manga_titles(self):
 
         elements = self.find_elements(self._MANGA_CARD_NAME)
-        return [el.text.strip() for el in elements]
+        titles = [el.text.strip() for el in elements]
+        self.log.debug("Названия карточек (%d): %s", len(titles), titles[:5])
+        return titles
 
     def get_all_manga_info(self):
 
         elements = self.find_elements(self._MANGA_CARD_INFO)
-        return [el.text.strip() for el in elements]
+        infos = [el.text.strip() for el in elements]
+        self.log.debug("Информация о карточках (%d): %s", len(infos), infos[:5])
+        return infos
 
     def click_first_manga(self):
 
+        self.log.info("Открываю первую мангу из каталога")
         self._close_guest_promo_if_present()
         self.scroll_to_element(self._FIRST_MANGA_CARD)
         time.sleep(0.3)
         self.click(self._FIRST_MANGA_CARD)
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
+        self.log.info("Открыта страница манги: %s", self.get_current_url())
         return MangaPage(self.driver)
 
     def is_no_results_displayed(self):
 
         if self.is_element_present(self._NO_RESULTS_MESSAGE, timeout=3):
+            self.log.info("Показано сообщение об отсутствии результатов")
             return True
         try:
             cards = self.driver.find_elements(*self._MANGA_CARDS)
             if len(cards) == 0:
+                self.log.info("Каталог пуст — карточек нет")
                 return True
-        except Exception:
-            pass
+        except Exception as exc:
+            self.log.debug("Ошибка проверки отсутствия результатов: %s", exc)
         return False
 
     def is_catalog_loaded(self):

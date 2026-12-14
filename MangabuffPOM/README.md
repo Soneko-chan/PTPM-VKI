@@ -73,8 +73,22 @@ calculator_tests/
    ```
 3. **Запустите тесты:**
    ```bash
-   python -m unittest discover -s tests
+   python run_tests.py
    ```
+
+   `run_tests.py` запускает все тесты через `unittest`, пишет шаги в консоль
+   и в файл `logs/test_run.log`, а также возвращает корректный код завершения
+   (0 — все тесты прошли, 1 — есть падения/ошибки).
+
+   Альтернативный запуск напрямую через unittest:
+
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
+
+   > В PowerShell вывод unittest в stderr может подсвечиваться как
+   > `NativeCommandError`, даже когда тесты проходят. Для чистого вывода
+   > используйте `run_tests.py`.
 
 ## 📚 Полезные ссылки
 

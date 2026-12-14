@@ -28,6 +28,7 @@ class MainPage(BasePage):
 
 
     def open_main(self):
+        self.log.info("Открываю главную страницу Mangabuff")
         self.open(self.BASE_URL)
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
@@ -39,11 +40,13 @@ class MainPage(BasePage):
                 EC.element_to_be_clickable(self._GUEST_PROMO_CLOSE)
             )
             close_btn.click()
+            self.log.info("Закрыл гостевой промо-баннер")
             time.sleep(0.5)
         except Exception:
-            pass
+            self.log.debug("Гостевой промо-баннер не найден — пропускаю")
 
     def open_catalog(self):
+        self.log.info("Открываю каталог манги")
         self.open(self.CATALOG_URL)
         self.wait_for_page_loaded()
         self._close_guest_promo_if_present()
@@ -51,6 +54,7 @@ class MainPage(BasePage):
 
     def open_search(self):
         """Открывает модальное окно поиска (по умолчанию оно скрыто)."""
+        self.log.info("Открываю модальное окно поиска")
         self._close_guest_promo_if_present()
         self.click(self._HEADER_SEARCH_TRIGGER)
         return self
@@ -61,16 +65,19 @@ class MainPage(BasePage):
     def search_manga(self, query):
 
         # Поле поиска находится в модальном окне, поэтому сначала открываем его.
+        self.log.info("Поиск манги по запросу: %r", query)
         self.open_search()
         search_input = self.wait_for_element_visible(self._SEARCH_INPUT)
         search_input.clear()
         search_input.send_keys(query)
+        self.log.debug("Запрос введён, отправляю форму клавишей Enter")
         time.sleep(0.3)
         search_input.send_keys(Keys.ENTER)
         time.sleep(1)
         self.wait_for_page_loaded()
         self.wait_for_url_contains("/search")
         self._close_guest_promo_if_present()
+        self.log.info("Поиск выполнен, текущий URL: %s", self.get_current_url())
         return CatalogPage(self.driver)
 
     def is_main_page_loaded(self):

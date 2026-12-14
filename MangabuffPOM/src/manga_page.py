@@ -34,22 +34,28 @@ class MangaPage(BasePage):
                 EC.element_to_be_clickable(self._GUEST_PROMO_CLOSE)
             )
             close_btn.click()
+            self.log.info("Закрыл гостевой промо-баннер")
             time.sleep(0.3)
         except Exception:
-            pass
+            self.log.debug("Гостевой промо-баннер не найден — пропускаю")
 
     def get_title(self):
 
         self._close_guest_promo_if_present()
         title_element = self.wait_for_element_visible(self._MANGA_TITLE, timeout=10)
-        return title_element.text.strip()
+        title = title_element.text.strip()
+        self.log.info("Название манги: %r", title)
+        return title
 
     def get_description(self):
 
         try:
             desc_element = self.wait_for_element_visible(self._MANGA_DESCRIPTION, timeout=5)
-            return desc_element.text.strip()
+            description = desc_element.text.strip()
+            self.log.debug("Описание манги (%d символов)", len(description))
+            return description
         except TimeoutException:
+            self.log.warning("Описание манги не найдено")
             return ""
 
     def get_chapters_count(self):
@@ -59,7 +65,9 @@ class MangaPage(BasePage):
             tab = self.driver.find_element(*self._CHAPTERS_TAB)
             numbers = re.findall(r'\d+', tab.text)
             if numbers:
-                return int(numbers[0])
+                count = int(numbers[0])
+                self.log.info("Количество глав (из вкладки): %d", count)
+                return count
         except Exception:
             pass
 
@@ -67,14 +75,18 @@ class MangaPage(BasePage):
             count_element = self.driver.find_element(*self._CHAPTERS_COUNT)
             numbers = re.findall(r'\d+', count_element.text.strip())
             if numbers:
-                return int(numbers[0])
+                count = int(numbers[0])
+                self.log.info("Количество глав (из счётчика): %d", count)
+                return count
         except Exception:
             pass
 
         try:
             chapters = self.driver.find_elements(*self._CHAPTER_ITEM)
+            self.log.info("Количество глав (по ссылкам): %d", len(chapters))
             return len(chapters)
         except Exception:
+            self.log.warning("Не удалось определить количество глав")
             return 0
 
     def is_page_loaded(self):
@@ -82,8 +94,11 @@ class MangaPage(BasePage):
         try:
             title_visible = self.is_element_visible(self._MANGA_TITLE, timeout=10)
             url_contains_manga = "/manga/" in self.driver.current_url
-            return title_visible and url_contains_manga
-        except Exception:
+            loaded = title_visible and url_contains_manga
+            self.log.info("Страница манги загружена: %s (URL: %s)", loaded, self.driver.current_url)
+            return loaded
+        except Exception as exc:
+            self.log.error("Ошибка проверки загрузки страницы манги: %s", exc)
             return False
 
     def get_manga_type(self):
