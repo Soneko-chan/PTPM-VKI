@@ -45,7 +45,20 @@ class TestMangaBuff(unittest.TestCase):
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
         )
 
-        self.driver = webdriver.Chrome(options=chrome_options)
+        try:
+            self.driver = webdriver.Chrome(options=chrome_options)
+        except Exception:
+            log.exception(
+                "Не удалось запустить Chrome WebDriver. "
+                "Проверьте, что установлен chromedriver и доступен Selenium Manager."
+            )
+            raise
+
+        log.info(
+            "Chrome запущен: версия %s, драйвер %s",
+            self.driver.capabilities.get("browserVersion"),
+            self.driver.capabilities.get("chrome", {}).get("chromedriverVersion", "н/д"),
+        )
 
         # Удаление navigator.webdriver
         self.driver.execute_cdp_cmd(

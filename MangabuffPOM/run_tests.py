@@ -22,6 +22,30 @@ if PROJECT_ROOT not in sys.path:
 from src.logger import LOG_FILE, get_logger, setup_logging
 
 
+class LoggingTextTestResult(unittest.TextTestResult):
+    """Результат тестов, который дублирует статус каждого теста в лог."""
+
+    def __init__(self, stream, descriptions, verbosity):
+        super().__init__(stream, descriptions, verbosity)
+        self.log = get_logger("test-result")
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.log.info("[PASS] %s", test)
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.log.error("[FAIL] %s\n%s", test, self._exc_info_to_string(err, test))
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.log.error("[ERROR] %s\n%s", test, self._exc_info_to_string(err, test))
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        self.log.warning("[SKIP] %s — %s", test, reason)
+
+
 def main():
     os.chdir(PROJECT_ROOT)
 
@@ -45,7 +69,12 @@ def main():
     else:
         suite = loader.discover(start_dir="tests", pattern="test_*.py", top_level_dir=PROJECT_ROOT)
 
-    runner = unittest.TextTestRunner(stream=sys.stdout, verbosity=2, buffer=False)
+    runner = unittest.TextTestRunner(
+        stream=sys.stdout,
+        verbosity=2,
+        buffer=False,
+        resultclass=LoggingTextTestResult,
+    )
     result = runner.run(suite)
 
     failed = len(result.failures)
