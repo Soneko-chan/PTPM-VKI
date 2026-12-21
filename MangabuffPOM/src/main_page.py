@@ -53,7 +53,7 @@ class MainPage(BasePage):
         return CatalogPage(self.driver)
 
     def open_search(self):
-        """Открывает модальное окно поиска (по умолчанию оно скрыто)."""
+
         self.log.info("Открываю модальное окно поиска")
         self._close_guest_promo_if_present()
         self.click(self._HEADER_SEARCH_TRIGGER)
@@ -64,7 +64,6 @@ class MainPage(BasePage):
 
     def search_manga(self, query):
 
-        # Поле поиска находится в модальном окне, поэтому сначала открываем его.
         self.log.info("Поиск манги по запросу: %r", query)
         self.open_search()
         search_input = self.wait_for_element_visible(self._SEARCH_INPUT)

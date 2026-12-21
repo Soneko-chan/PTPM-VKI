@@ -59,7 +59,6 @@ class TestMangaBuff(unittest.TestCase):
             self.driver.capabilities.get("chrome", {}).get("chromedriverVersion", "н/д"),
         )
 
-        # Удаление navigator.webdriver
         self.driver.execute_cdp_cmd(
             "Page.addScriptToEvaluateOnNewDocument",
             {
