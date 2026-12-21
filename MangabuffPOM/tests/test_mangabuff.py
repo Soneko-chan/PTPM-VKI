@@ -11,7 +11,6 @@ from selenium.webdriver.common.by import By
 
 from src.logger import get_logger, setup_logging
 
-# ИСПРАВЛЕННЫЕ ИМПОРТЫ:
 from src.main_page import MainPage
 from src.catalog_page import CatalogPage
 from src.manga_page import MangaPage
